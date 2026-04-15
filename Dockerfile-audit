@@ -1,0 +1,23 @@
+FROM maven:3.9-eclipse-temurin-17 AS build
+WORKDIR /app
+
+COPY pom.xml .
+COPY shared-lib/pom.xml ./shared-lib/
+COPY audit-service/pom.xml ./audit-service/
+COPY payment-service/pom.xml ./payment-service/
+
+RUN mvn dependency:go-offline -B
+
+COPY shared-lib/src ./shared-lib/src
+COPY audit-service/src ./audit-service/src
+COPY payment-service/src ./payment-service/src
+
+RUN mvn clean install -DskipTests -pl shared-lib,audit-service -am
+
+FROM eclipse-temurin:17-jre-alpine
+WORKDIR /app
+COPY --from=build /app/audit-service/target/*.jar app.jar
+
+EXPOSE 8083
+
+CMD ["java", "-jar", "app.jar"]

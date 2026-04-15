@@ -1,0 +1,38 @@
+### Java и Maven ###
+target/
+*.jar
+*.war
+*.ear
+*.class
+
+# Исключаем локальный репозиторий Maven, если он вдруг попал в папку проекта
+.m2/
+
+### IntelliJ IDEA ###
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+gen/
+
+### VS Code ###
+.vscode/
+.factorypath
+.project
+.settings/
+.classpath
+
+### Docker ###
+# Если ты используешь локальные тома для базы данных, их тоже лучше игнорировать
+docker-data/
+postgres-data/
+
+### OS ###
+.DS_Store
+Thumbs.db
+
+### Spring Boot ###
+*.log
+logs/
+temp/
